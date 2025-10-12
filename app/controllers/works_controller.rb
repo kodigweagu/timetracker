@@ -1,10 +1,13 @@
 class WorksController < ApplicationController
   def index
-    @works = Work.all
+    if params[:days]
+      @works = Work.recentdays(params[:days].to_i).includes(:user, :project).order(datetimeperformed: :desc)
+    else
+      @works = Work.includes(:user, :project).order(:'users.fname', :'project.name', :datetimeperformed, :hours).all
+    end
   end
 
   def show
-    @work_id = params[:id]
-    @work = Work.find(@work_id)
+    @work = Work.find(params[:id])
   end
 end

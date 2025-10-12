@@ -8,7 +8,11 @@ class Work < ApplicationRecord
   validates :hours, numericality: { only_integer: true, greater_than: 0, less_than_or_equal_to: 8 }
 
   scope :fullday, -> { where(hours: 6) }
-  scope :recent, -> { where("datetimeperformed > '#{Time.now - 7.days}'") }
+  #scope :recent, -> { where("datetimeperformed > '#{Time.now - 7.days}'") }
+
+  def self.recentdays(days)
+    where("datetimeperformed > ?", Time.now - days.days)
+  end
 
   def date_is_in_past
     if datetimeperformed.present? && datetimeperformed > Time.now

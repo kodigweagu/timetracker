@@ -1,9 +1,5 @@
 source "https://rubygems.org"
 
-gem 'devise'
-gem 'will_paginate'
-gem 'thin'
-
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
 gem "rails", "~> 8.0.3"
 # The modern asset pipeline for Rails [https://github.com/rails/propshaft]
@@ -65,3 +61,8 @@ group :test do
   gem "capybara"
   gem "selenium-webdriver"
 end
+
+gem 'devise'
+gem 'will_paginate'
+gem 'thin'
+gem "cssbundling-rails", "~> 1.4"

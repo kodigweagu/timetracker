@@ -12,7 +12,13 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   # root "posts#index"
 
+  root "companies#index"
+  
+  get 'recentworks/:days' => 'works#index'
+  get 'appproject/:slug' => 'projects#show'
+
   resources :companies
   resources :projects
+  resources :users
   resources :works
 end

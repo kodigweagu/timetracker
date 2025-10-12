@@ -4,8 +4,7 @@ class CompaniesController < ApplicationController
   end
 
   def show
-    @company_id = params[:id]
-    @company = Company.find(@company_id)
+    @company = Company.find(params[:id])
   end
 
 end

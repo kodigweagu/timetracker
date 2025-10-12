@@ -1,0 +1,6 @@
+<tr>
+  <td><%= link_to work.user.fname+" "+work.user.lname, user_path(work.user) %></td>
+  <td><%= link_to work.project.name, project_path(work.project) %></td>
+  <td><%= link_to work.datetimeperformed.strftime("%B %d, %Y"), work_path(work) %></td>
+  <td><%= work.hours %></td>
+</tr>

@@ -4,7 +4,10 @@ class ProjectsController < ApplicationController
   end
 
   def show
-    @project_id = params[:id]
-    @project = Project.find(@project_id)
+    if params[:slug]
+      @project = Project.find_by(slug: params[:slug])
+    else 
+      @project = Project.find(params[:id])
+    end
   end
 end
